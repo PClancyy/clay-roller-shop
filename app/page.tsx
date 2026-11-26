@@ -1,6 +1,9 @@
 import Link from "next/link";
 import { DesignUploadForm } from "@/components/dashboard/DesignUploadForm";
 import GlassIntro from "./GlassIntro";
+import StripeShopOverlay from "../components/stripe/StripeShopOverlay";
+import "./clay-shop-overlay.css";
+import "./stripe-demo/stripe-demo.css";
 export default function HomePage() {
   return (
         <GlassIntro>
@@ -368,7 +371,7 @@ export default function HomePage() {
       <footer className="border-t border-[#E8DCCB] py-12 text-center text-sm text-[#666666]">
         © 2026 Clay Roller Studio
       </footer>
-
+      <StripeShopOverlay />
     </main>
       </GlassIntro>
   );

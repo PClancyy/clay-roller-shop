@@ -1,0 +1,164 @@
+
+.clay-shop-trigger {
+  position: fixed;
+  right: 28px;
+  bottom: 28px;
+  z-index: 9000;
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  padding: 16px 22px;
+  border: 1px solid #b85e40;
+  border-radius: 999px;
+  background: #c46a4a;
+  color: white;
+  font-size: 14px;
+  font-weight: 600;
+  box-shadow: 0 8px 30px rgba(42, 42, 42, 0.18);
+  cursor: pointer;
+  transition: transform 180ms ease, background 180ms ease;
+}
+
+.clay-shop-trigger:hover {
+  background: #ad573b;
+  transform: translateY(-2px);
+}
+
+.clay-shop-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 10000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+  background: rgba(12, 12, 12, 0.72);
+  backdrop-filter: blur(10px);
+  animation: clay-shop-fade-in 220ms ease both;
+}
+
+.clay-shop-panel {
+  display: flex;
+  flex-direction: column;
+  width: min(1440px, 100%);
+  height: min(920px, 94dvh);
+  overflow: hidden;
+  border: 1px solid rgba(232, 220, 203, 0.7);
+  border-radius: 24px;
+  background: #faf7f4;
+  box-shadow: 0 25px 100px rgba(0, 0, 0, 0.3);
+  animation: clay-shop-enter 280ms ease both;
+}
+
+.clay-shop-header {
+  flex: 0 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 20px 28px;
+  border-bottom: 1px solid #e8dccb;
+  background: #faf7f4;
+}
+
+.clay-shop-eyebrow {
+  display: block;
+  margin-bottom: 4px;
+  color: #a66a52;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.18em;
+}
+
+.clay-shop-header h2 {
+  margin: 0;
+  color: #2a2a2a;
+  font-size: clamp(20px, 2vw, 28px);
+  font-weight: 700;
+}
+
+.clay-shop-close {
+  display: grid;
+  width: 42px;
+  height: 42px;
+  place-items: center;
+  border: 1px solid #e8dccb;
+  border-radius: 50%;
+  background: white;
+  color: #2a2a2a;
+  font-size: 28px;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.clay-shop-content {
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  -webkit-overflow-scrolling: touch;
+}
+
+/* Reuse the existing working storefront styling inside the overlay. */
+.clay-shop-content .stripe-demo-page {
+  min-height: 100%;
+  height: auto;
+}
+
+@keyframes clay-shop-fade-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes clay-shop-enter {
+  from {
+    opacity: 0;
+    transform: translateY(18px) scale(0.985);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@media (max-width: 640px) {
+  .clay-shop-trigger {
+    right: 16px;
+    bottom: max(16px, env(safe-area-inset-bottom));
+    padding: 14px 19px;
+  }
+
+  .clay-shop-overlay {
+    padding: 0;
+    backdrop-filter: none;
+  }
+
+  .clay-shop-panel {
+    width: 100%;
+    height: 100%;
+    height: 100dvh;
+    max-height: 100dvh;
+    border: 0;
+    border-radius: 0;
+  }
+
+  .clay-shop-header {
+    padding: 14px 18px;
+    padding-top: max(14px, env(safe-area-inset-top));
+  }
+
+  .clay-shop-close {
+    width: 40px;
+    height: 40px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .clay-shop-overlay,
+  .clay-shop-panel {
+    animation: none;
+  }
+
+  .clay-shop-trigger {
+    transition: none;
+  }
+}

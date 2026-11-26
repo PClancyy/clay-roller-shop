@@ -1,0 +1,624 @@
+/* =========================================
+   STRIPE STOREFRONT
+========================================= */
+
+.stripe-demo-page {
+  min-height: 100vh;
+  width: 100%;
+  background: #101010;
+  color: #f5f5f5;
+  padding: 0;
+}
+
+.stripe-demo-page *,
+.stripe-demo-page *::before,
+.stripe-demo-page *::after {
+  box-sizing: border-box;
+}
+
+.stripe-demo-page > main {
+  min-height: 100vh;
+  width: 100%;
+  background: #101010;
+  color: #f5f5f5;
+  font-family: Arial, Helvetica, sans-serif;
+}
+
+/* Header */
+
+.stripe-demo-page > main > header {
+  position: sticky;
+  top: 0;
+  z-index: 30;
+  width: 100%;
+  border-bottom: 1px solid rgba(255,255,255,.12);
+  background: rgba(16,16,16,.96);
+  backdrop-filter: blur(16px);
+}
+
+.stripe-demo-page > main > header > div {
+  width: min(1280px, calc(100% - 64px));
+  min-height: 82px;
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+}
+
+.stripe-demo-page > main > header p,
+.stripe-demo-page > main > section p {
+  margin-top: 0;
+}
+
+.stripe-demo-page > main > header button {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 11px 18px;
+  border: 1px solid rgba(255,255,255,.35);
+  background: transparent;
+  color: white;
+  cursor: pointer;
+  transition: background .2s, color .2s;
+}
+
+.stripe-demo-page > main > header button:hover {
+  background: white;
+  color: #111;
+}
+
+.stripe-demo-page > main > header button span {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 25px;
+  height: 25px;
+  padding: 0 6px;
+  border-radius: 50px;
+  background: white;
+  color: #111;
+  font-size: 12px;
+}
+
+/* Collection */
+
+.stripe-demo-page > main > section {
+  width: min(1280px, calc(100% - 64px));
+  margin: 0 auto;
+  padding: 76px 0 110px;
+}
+
+.stripe-demo-page > main > section > div:first-child {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 20px;
+  margin-bottom: 42px;
+}
+
+.stripe-demo-page > main > section > div:first-child h2 {
+  margin: 8px 0 0;
+  font-size: clamp(34px, 5vw, 58px);
+  line-height: 1.08;
+  font-weight: 300;
+  letter-spacing: -.04em;
+}
+
+.stripe-demo-page > main > section > div:first-child p {
+  color: rgba(255,255,255,.45);
+  font-size: 11px;
+  letter-spacing: .2em;
+  text-transform: uppercase;
+}
+
+.stripe-demo-page > main > section > div:last-child {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  column-gap: 28px;
+  row-gap: 52px;
+}
+
+/* Product cards */
+
+.stripe-demo-page article {
+  min-width: 0;
+  cursor: pointer;
+  outline: none;
+}
+
+.stripe-demo-page article:focus-visible {
+  outline: 1px solid white;
+  outline-offset: 5px;
+}
+
+.stripe-demo-page article > div:first-child {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 4 / 5;
+  overflow: hidden;
+  background: #222;
+}
+
+.stripe-demo-page article > div:first-child img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform .7s ease;
+}
+
+.stripe-demo-page article:hover > div:first-child img {
+  transform: scale(1.04);
+}
+
+.stripe-demo-page article > div:first-child > div {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(135deg, #292929, #151515);
+}
+
+.stripe-demo-page article > div:first-child > div span {
+  color: rgba(255,255,255,.3);
+  font-size: 11px;
+  letter-spacing: .25em;
+  text-transform: uppercase;
+}
+
+.stripe-demo-page article > div:first-child > div:last-child {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  padding: 20px;
+  background: rgba(0,0,0,0);
+  opacity: 0;
+  transition: opacity .3s, background .3s;
+}
+
+.stripe-demo-page article:hover > div:first-child > div:last-child {
+  opacity: 1;
+  background: rgba(0,0,0,.25);
+}
+
+.stripe-demo-page article > div:first-child > div:last-child span {
+  color: white;
+  font-size: 11px;
+  letter-spacing: .15em;
+  text-transform: uppercase;
+}
+
+.stripe-demo-page article > div:first-child > div:last-child span:last-child {
+  display: flex;
+  width: 40px;
+  height: 40px;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid white;
+  border-radius: 50%;
+  font-size: 18px;
+}
+
+.stripe-demo-page article > div:nth-child(2) {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 18px;
+  padding-top: 19px;
+}
+
+.stripe-demo-page article h3 {
+  margin: 0;
+  font-size: 15px;
+  font-weight: 500;
+  line-height: 1.5;
+}
+
+.stripe-demo-page article p {
+  margin: 8px 0 0;
+  color: rgba(255,255,255,.48);
+  font-size: 13px;
+  line-height: 1.6;
+}
+
+.stripe-demo-page article > div:nth-child(2) > p {
+  flex-shrink: 0;
+  color: white;
+  font-size: 14px;
+}
+
+/* Loading and errors */
+
+.stripe-demo-page > main > section > p {
+  padding: 60px 0;
+  color: rgba(255,255,255,.55);
+  text-align: center;
+}
+
+.stripe-demo-page [class*="text-red"] {
+  color: #ff7777;
+}
+
+/* Product detail overlay */
+
+.stripe-demo-page > main > div[class*="fixed"][class*="inset-0"] {
+  position: fixed;
+  inset: 0;
+  z-index: 50;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+  background: rgba(0,0,0,.86);
+  backdrop-filter: blur(8px);
+}
+
+.stripe-demo-page > main > div[class*="fixed"] > section {
+  position: relative;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  width: min(100%, 1050px);
+  max-height: 90vh;
+  overflow-y: auto;
+  background: #181818;
+}
+
+.stripe-demo-page > main > div[class*="fixed"] > section > button:first-child {
+  position: absolute;
+  top: 18px;
+  right: 18px;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 42px;
+  height: 42px;
+  border: 0;
+  border-radius: 50%;
+  background: rgba(0,0,0,.65);
+  color: white;
+  font-size: 25px;
+  cursor: pointer;
+}
+
+.stripe-demo-page > main > div[class*="fixed"] > section > div:first-of-type {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 480px;
+  background: #222;
+}
+
+.stripe-demo-page > main > div[class*="fixed"] > section > div:first-of-type img {
+  display: block;
+  width: 100%;
+  max-height: 75vh;
+  object-fit: contain;
+}
+
+.stripe-demo-page > main > div[class*="fixed"] > section > div:last-child {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: clamp(28px, 5vw, 64px);
+}
+
+.stripe-demo-page > main > div[class*="fixed"] > section h2 {
+  margin: 0;
+  font-size: clamp(26px, 3vw, 42px);
+  line-height: 1.15;
+  font-weight: 300;
+}
+
+.stripe-demo-page > main > div[class*="fixed"] > section p {
+  color: rgba(255,255,255,.55);
+  font-size: 14px;
+  line-height: 1.8;
+}
+
+.stripe-demo-page > main > div[class*="fixed"] > section p:nth-of-type(3) {
+  margin-top: 25px;
+  color: white;
+  font-size: 21px;
+}
+
+.stripe-demo-page > main > div[class*="fixed"] > section > div:last-child > button {
+  width: 100%;
+  min-height: 52px;
+  margin-top: 14px;
+  padding: 14px 20px;
+  border: 1px solid rgba(255,255,255,.3);
+  background: transparent;
+  color: white;
+  font-size: 13px;
+  cursor: pointer;
+  transition: background .2s, color .2s;
+}
+
+.stripe-demo-page > main > div[class*="fixed"] > section > div:last-child > button:first-of-type {
+  margin-top: 28px;
+  border-color: white;
+  background: white;
+  color: #111;
+}
+
+.stripe-demo-page > main > div[class*="fixed"] > section > div:last-child > button:hover {
+  background: white;
+  color: #111;
+}
+
+/* Basket drawer */
+
+.stripe-demo-page > main > div[class*="z-\\[60\\]"] {
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+  background: rgba(0,0,0,.78);
+}
+
+.stripe-demo-page aside {
+  display: flex;
+  flex-direction: column;
+  width: min(100%, 560px);
+  height: 100%;
+  margin-left: auto;
+  background: #181818;
+  box-shadow: -20px 0 70px rgba(0,0,0,.3);
+}
+
+.stripe-demo-page aside > header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 25px 30px;
+  border-bottom: 1px solid rgba(255,255,255,.12);
+}
+
+.stripe-demo-page aside > header p {
+  margin: 0;
+  color: rgba(255,255,255,.45);
+  font-size: 10px;
+  letter-spacing: .2em;
+  text-transform: uppercase;
+}
+
+.stripe-demo-page aside > header h2 {
+  margin: 7px 0 0;
+  font-size: 26px;
+  font-weight: 300;
+}
+
+.stripe-demo-page aside > header button {
+  width: 40px;
+  height: 40px;
+  border: 1px solid rgba(255,255,255,.25);
+  border-radius: 50%;
+  background: transparent;
+  color: white;
+  font-size: 23px;
+  cursor: pointer;
+}
+
+.stripe-demo-page aside > div {
+  flex: 1;
+  overflow-y: auto;
+  padding: 26px 30px;
+}
+
+.stripe-demo-page aside > div > div:not([class]) {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: 100%;
+  text-align: center;
+}
+
+.stripe-demo-page aside > div > div > p {
+  color: rgba(255,255,255,.55);
+  font-size: 14px;
+}
+
+.stripe-demo-page aside > div > div > div {
+  display: flex;
+  gap: 20px;
+  padding-bottom: 25px;
+  border-bottom: 1px solid rgba(255,255,255,.12);
+}
+
+.stripe-demo-page aside > div > div > div > div:first-child {
+  flex: 0 0 96px;
+  width: 96px;
+  height: 112px;
+  overflow: hidden;
+  background: #292929;
+}
+
+.stripe-demo-page aside > div > div > div > div:first-child img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.stripe-demo-page aside > div > div > div > div:last-child {
+  display: flex;
+  flex: 1;
+  min-width: 0;
+  flex-direction: column;
+}
+
+.stripe-demo-page aside > div > div > div h3 {
+  margin: 0;
+  font-size: 14px;
+  font-weight: 500;
+}
+
+.stripe-demo-page aside > div > div > div p {
+  margin: 8px 0;
+  color: rgba(255,255,255,.55);
+  font-size: 13px;
+}
+
+.stripe-demo-page aside > div > div > div > div:last-child > div {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-top: auto;
+  padding-top: 14px;
+}
+
+.stripe-demo-page aside > div > div > div > div:last-child > div > div {
+  display: flex;
+  align-items: center;
+  border: 1px solid rgba(255,255,255,.2);
+}
+
+.stripe-demo-page aside button {
+  cursor: pointer;
+}
+
+.stripe-demo-page aside > div > div > div > div:last-child > div button {
+  min-width: 34px;
+  min-height: 34px;
+  border: 0;
+  background: transparent;
+  color: white;
+}
+
+.stripe-demo-page aside button:disabled {
+  cursor: not-allowed;
+  opacity: .35;
+}
+
+.stripe-demo-page aside footer {
+  padding: 24px 30px 28px;
+  border-top: 1px solid rgba(255,255,255,.12);
+}
+
+.stripe-demo-page aside footer > div {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 20px;
+}
+
+.stripe-demo-page aside footer > div span:first-child {
+  color: rgba(255,255,255,.55);
+  font-size: 14px;
+}
+
+.stripe-demo-page aside footer > div span:last-child {
+  font-size: 22px;
+}
+
+.stripe-demo-page aside footer p {
+  margin: 0 0 18px;
+  color: rgba(255,255,255,.4);
+  font-size: 11px;
+  line-height: 1.6;
+}
+
+.stripe-demo-page aside footer button {
+  width: 100%;
+  min-height: 52px;
+  border: 1px solid white;
+  background: white;
+  color: #111;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.stripe-demo-page aside footer button:hover {
+  background: #ddd;
+}
+
+.stripe-demo-page aside footer button + button {
+  margin-top: 12px;
+  border: 0;
+  background: transparent;
+  color: rgba(255,255,255,.55);
+  font-weight: 400;
+}
+
+.stripe-demo-page aside footer button + button:hover {
+  color: white;
+}
+.stripe-demo-page .stripe-basket-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+  background: rgba(0,0,0,.78);
+}
+/* =========================================
+   RESPONSIVE
+========================================= */
+
+@media (max-width: 800px) {
+  .stripe-demo-page > main > section > div:last-child {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 36px 18px;
+  }
+
+  .stripe-demo-page > main > div[class*="fixed"] > section {
+    grid-template-columns: 1fr;
+  }
+
+  .stripe-demo-page > main > div[class*="fixed"] > section > div:first-of-type {
+    min-height: 280px;
+    max-height: 42vh;
+  }
+
+  .stripe-demo-page > main > div[class*="fixed"] > section > div:first-of-type img {
+    max-height: 42vh;
+  }
+
+  .stripe-demo-page > main > div[class*="fixed"] > section > div:last-child {
+    padding: 28px;
+  }
+}
+
+@media (max-width: 520px) {
+  .stripe-demo-page > main > header > div,
+  .stripe-demo-page > main > section {
+    width: calc(100% - 36px);
+  }
+
+  .stripe-demo-page > main > header > div {
+    min-height: 70px;
+  }
+
+  .stripe-demo-page > main > section {
+    padding: 48px 0 75px;
+  }
+
+  .stripe-demo-page > main > section > div:first-child {
+    margin-bottom: 28px;
+  }
+
+  .stripe-demo-page > main > section > div:last-child {
+    grid-template-columns: 1fr;
+    row-gap: 34px;
+  }
+
+  .stripe-demo-page article > div:first-child {
+    aspect-ratio: 4 / 5;
+  }
+
+  .stripe-demo-page > main > div[class*="fixed"] {
+    padding: 12px;
+  }
+
+  .stripe-demo-page > main > div[class*="fixed"] > section {
+    max-height: 94vh;
+  }
+
+  .stripe-demo-page aside > header,
+  .stripe-demo-page aside > div,
+  .stripe-demo-page aside footer {
+    padding-left: 20px;
+    padding-right: 20px;
+  }
+}
