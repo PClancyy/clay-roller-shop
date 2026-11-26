@@ -18,7 +18,7 @@ export async function GET() {
     const product = price.product;
 
     const productName =
-      typeof product === "string"
+      typeof product === "string" || !("name" in product)
         ? "Custom Clay Roller"
         : product.name;
 

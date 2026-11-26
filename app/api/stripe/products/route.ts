@@ -11,17 +11,20 @@ export async function GET() {
       expand: ["data.default_price"],
     });
 
-    const catalogue = products.data
-      .filter((product) => product.default_price !== null)
-      .map((product) => {
-        const price = product.default_price;
+    const catalogue = products.data.flatMap((product) => {
+      const price = product.default_price;
 
-        // The expanded default price should be an object.
-        if (typeof price === "string" || !price.active) {
-          return null;
-        }
+      // Exclude missing, unexpanded or inactive prices.
+      if (
+        price == null ||
+        typeof price === "string" ||
+        !price.active
+      ) {
+        return [];
+      }
 
-        return {
+      return [
+        {
           id: product.id,
           name: product.name,
           description: product.description,
@@ -29,9 +32,9 @@ export async function GET() {
           priceId: price.id,
           amount: price.unit_amount,
           currency: price.currency,
-        };
-      })
-      .filter((product) => product !== null);
+        },
+      ];
+    });
 
     return NextResponse.json({
       products: catalogue,
